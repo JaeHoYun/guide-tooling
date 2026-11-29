@@ -91,12 +91,12 @@ note = "벤더 중립 가이드라 기준선을 설정하지 않는다. H1 형�
 [profiles.JaeHoYun]
 repo = "JaeHoYun/JaeHoYun"
 title = "GitHub 프로필 README"
-uses_baseline = true
+uses_baseline = false
 uses_conventions = false
-baseline_text = "플랫폼 가이드와 앱 가이드의 기준선({declaration}, {pais_ga} GA)을 README 하단 고지 블록에 표기합니다. 기준선이 바뀌면 고지 블록과 가이드 소개 문장을 함께 고칩니다."
+baseline_text = "이 README는 제품 버전 기준선을 전제하지 않습니다. 기준선 선언과 버전 표기 검사를 적용하지 않습니다. 제품 버전 기준선({declaration})은 플랫폼 가이드와 앱 가이드에서 관리합니다."
 form_title = "양식"
 form_text = "README는 가이드를 소개하고 읽는 순서를 안내하는 문서라 양식을 싣지 않습니다. 가이드의 양식 원칙은 각 가이드 저장소의 CLAUDE.md를 따릅니다."
-note = "지금까지 CLAUDE.md가 없어 어떤 규칙도 적용되지 않았다."
+note = "지금까지 CLAUDE.md가 없어 어떤 규칙도 적용되지 않았다. 2026-11-29에 랜딩 페이지를 VCF 외 주제(AI, 시스템 자동매매)로 확장하기로 해 VCF 기준선 적용(uses_baseline, CNT-BASELINE, CNT-NOT-GA)을 해제했다. 문장 규칙 검사는 유지한다."
 
 # ---------------------------------------------------------------------------
 # 기호
@@ -667,7 +667,7 @@ id = "CNT-NOT-GA"
 title = "발표만 된 기능은 GA 전까지 본문에 반영하지 않음"
 level = "warn"
 method = "wordlist"
-scope = ["vcf-private-ai", "vcf-private-ai-apps", "JaeHoYun"]
+scope = ["vcf-private-ai", "vcf-private-ai-apps"]
 status = "신규"
 sources = ["세 저장소 CLAUDE.md 작성 원칙(출처 확인)", "전역 지침 vcf_guardrail"]
 words = ["출시 예정", "발표 예정", "Tech Preview", "테크 프리뷰", "향후 릴리스"]
@@ -680,7 +680,7 @@ id = "CNT-BASELINE"
 title = "기준선 선언 문구와 버전 표기"
 level = "warn"
 method = "regex"
-scope = ["vcf-private-ai", "vcf-private-ai-apps", "JaeHoYun"]
+scope = ["vcf-private-ai", "vcf-private-ai-apps"]
 status = "충돌 정리"
 sources = [
   "vcf-private-ai/CONVENTIONS.md 8절",

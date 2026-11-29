@@ -123,8 +123,8 @@ Claude는 판정하지 않습니다. 해당하는 위치를 요약 댓글에 "�
 | WORD-CLICHE | 근거 없는 상투어 금지 | 전체 저장소 | 제품명과 고유명사, 인용 원문 |
 | WORD-QUOTED-HEADLINE | 제목에 따옴표 사용 금지 | 전체 저장소 | — |
 | CNT-SOURCE | 수치와 사실 주장에 공식 출처 링크 표기 | 전체 저장소 | — |
-| CNT-NOT-GA | 발표만 된 기능은 GA 전까지 본문에 반영하지 않음 | vcf-private-ai, vcf-private-ai-apps, JaeHoYun | What's New와 버전 이력 절, 알려진 이슈 |
-| CNT-BASELINE | 기준선 선언 문구와 버전 표기 | vcf-private-ai, vcf-private-ai-apps, JaeHoYun | What's New의 버전별 기능 이력, 2.1 대 3.0 비교표, 알려진 이슈의 출처 버전, baseline 태그 안내, 도입 시점 서술(…에서 도입, …부터) |
+| CNT-NOT-GA | 발표만 된 기능은 GA 전까지 본문에 반영하지 않음 | vcf-private-ai, vcf-private-ai-apps | What's New와 버전 이력 절, 알려진 이슈 |
+| CNT-BASELINE | 기준선 선언 문구와 버전 표기 | vcf-private-ai, vcf-private-ai-apps | What's New의 버전별 기능 이력, 2.1 대 3.0 비교표, 알려진 이슈의 출처 버전, baseline 태그 안내, 도입 시점 서술(…에서 도입, …부터) |
 | CNT-VENDOR-NEUTRAL | AX 가이드는 벤더 중립, 제품 버전을 전제하지 않음 | enterprise-ax-methodology | 플랫폼 가이드로 연결하는 안내 문장 |
 | PRS-PAREN-CONFLATE | A(B) 괄호 병기로 서로 다른 두 개념을 묶지 않음 | 전체 저장소 | — |
 | META-REPO-DESCRIPTION | GitHub 저장소 설명(About)에도 기호, 대시, 은유 규칙 적용 | 전체 저장소 | — |
