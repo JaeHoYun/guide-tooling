@@ -33,7 +33,7 @@ VCF Private AI 가이드 시리즈와 AX 가이드에 적용하는 문서 규칙
 | JaeHoYun/vcf-private-ai | `# 05 — 제목` | 예 |
 | JaeHoYun/vcf-private-ai-apps | `# 05 — 제목` | 예 |
 | JaeHoYun/enterprise-ax-methodology | `# 03. 제목` | 아니요(벤더 중립) |
-| JaeHoYun/JaeHoYun | 해당 없음 | 예 |
+| JaeHoYun/JaeHoYun | 해당 없음 | 아니요(랜딩 페이지) |
 
 GitHub 저장소 설명(About)도 검사합니다.
 

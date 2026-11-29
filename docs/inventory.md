@@ -76,8 +76,8 @@
 |----|------|------|------|-----------|------|------|
 | CNT-SOURCE | 수치와 사실 주장에 공식 출처 링크 표기 | 경고 | 정규식 | 전체 | 신규 | 세 저장소 CLAUDE.md 작성 원칙(출처 확인)<br>전역 지침 06<br>skill-vault:skills/vcf-korea-ea/SKILL.md 출처 규칙 |
 | CNT-UNVERIFIED | 공식 문서로 확인되지 않은 내용은 '확인 필요'로 표시 | 리뷰 | Claude 리뷰 | 전체 | 충돌 정리 | 세 저장소 CLAUDE.md 작성 원칙(출처 확인) |
-| CNT-NOT-GA | 발표만 된 기능은 GA 전까지 본문에 반영하지 않음 | 경고 | 단어 목록 | vcf-private-ai, vcf-private-ai-apps, JaeHoYun | 신규 | 세 저장소 CLAUDE.md 작성 원칙(출처 확인)<br>전역 지침 vcf_guardrail |
-| CNT-BASELINE | 기준선 선언 문구와 버전 표기 | 경고 | 정규식 | vcf-private-ai, vcf-private-ai-apps, JaeHoYun | 충돌 정리 | vcf-private-ai/CONVENTIONS.md 8절<br>vcf-private-ai/CLAUDE.md 작성 원칙(기준선)<br>vcf-private-ai-apps/CLAUDE.md 작성 원칙(기준선) |
+| CNT-NOT-GA | 발표만 된 기능은 GA 전까지 본문에 반영하지 않음 | 경고 | 단어 목록 | vcf-private-ai, vcf-private-ai-apps | 신규 | 세 저장소 CLAUDE.md 작성 원칙(출처 확인)<br>전역 지침 vcf_guardrail |
+| CNT-BASELINE | 기준선 선언 문구와 버전 표기 | 경고 | 정규식 | vcf-private-ai, vcf-private-ai-apps | 충돌 정리 | vcf-private-ai/CONVENTIONS.md 8절<br>vcf-private-ai/CLAUDE.md 작성 원칙(기준선)<br>vcf-private-ai-apps/CLAUDE.md 작성 원칙(기준선) |
 | CNT-VENDOR-NEUTRAL | AX 가이드는 벤더 중립, 제품 버전을 전제하지 않음 | 경고 | 정규식 | enterprise-ax-methodology | 신규 | enterprise-ax-methodology/CLAUDE.md 5절 작성 원칙(기준선) |
 | CNT-ANONYMIZE | 특정 기업 사례 금지, 업종과 업무 유형 수준으로 일반화 | 오류 | 단어 목록 | 전체 | 신규 | 세 저장소 CLAUDE.md 작성 원칙(익명화) |
 | CNT-JUDGMENT | 적합한 경우, 적합하지 않은 경우, 장단점을 함께 서술 | 리뷰 | Claude 리뷰 | 전체 | 문서 규칙만 존재 | 세 저장소 CLAUDE.md 작성 원칙(판단 기준) |
@@ -134,4 +134,4 @@
 | vcf-private-ai | JaeHoYun/vcf-private-ai | `# 05 — 제목` | 예 | 예 |
 | vcf-private-ai-apps | JaeHoYun/vcf-private-ai-apps | `# 05 — 제목` | 예 | 아니요 |
 | enterprise-ax-methodology | JaeHoYun/enterprise-ax-methodology | `# 03. 제목` | 아니요 | 아니요 |
-| JaeHoYun | JaeHoYun/JaeHoYun | — | 예 | 아니요 |
+| JaeHoYun | JaeHoYun/JaeHoYun | — | 아니요 | 아니요 |
