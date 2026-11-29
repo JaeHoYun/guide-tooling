@@ -441,12 +441,29 @@ def check_translationese(ctx, rule, doc):
             ctx.add(rule, doc, hits[0][0], f"한 단락에 번역투 표현 {len(hits)}회({words})")
 
 
+FOOTNOTE_REF_RE = re.compile(r"\[\^([^\]\s]+)\](?!:)")
+FOOTNOTE_DEF_RE = re.compile(r"^\[\^([^\]\s]+)\]:\s*(.*)$")
+
+
+def footnotes_with_links(doc):
+    """링크가 있는 각주 정의의 이름 집합. 각주 참조가 있는 단락은 출처가 있는 것으로 본다."""
+    names = set()
+    for _, _, plain, _ in doc.lines:
+        m = FOOTNOTE_DEF_RE.match(plain.strip())
+        if m and ("](" in m.group(2) or "http" in m.group(2)):
+            names.add(m.group(1))
+    return names
+
+
 def check_source(ctx, rule, doc):
     if doc.base in ctx.rule_docs:
         return
     num = re.compile(rule["number_pattern"])
+    sourced_notes = footnotes_with_links(doc)
     for start, lines in doc.paragraphs():
         text = " ".join(p for _, p in lines)
+        if any(ref in sourced_notes for ref in FOOTNOTE_REF_RE.findall(text)):
+            continue
         if num.search(text) and "](" not in text and "확인 필요" not in text and "http" not in text:
             m = num.search(text)
             ctx.add(rule, doc, start, f"수치가 있으나 같은 단락에 출처 링크 없음: {snippet(text, m)}")
