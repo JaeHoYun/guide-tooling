@@ -114,7 +114,7 @@ class WordTests(unittest.TestCase):
 
     def test_spatial_and_exceptions(self):
         self.assertEqual(ids(run({"a.md": "PAIS 위에서 실행합니다.\n"}, only=["WORD-SPATIAL"])), ["WORD-SPATIAL"])
-        allowed = "우선순위에서 밀립니다.\n위에서 설명한 대로\n되돌리기 어려운 결정\n병목이 생깁니다.\n"
+        allowed = "우선순위에서 밀립니다.\n위에서 설명한 대로\n되돌리기 어려운 결정\n병목이 생깁니다.\n채팅창에 붙여 넣은 문자열\n"
         self.assertEqual(run({"a.md": allowed}, only=["WORD-SPATIAL"]), [])
 
     def test_translationese_needs_repetition(self):
@@ -136,6 +136,20 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(ids(run({"a.md": "VCF 9.1 기준\n"}, profile="enterprise-ax-methodology",
                                  only=["CNT-VENDOR-NEUTRAL"])), ["CNT-VENDOR-NEUTRAL"])
         self.assertEqual(run({"a.md": "VCF 9.1 기준\n"}, only=["CNT-VENDOR-NEUTRAL"]), [])
+
+    def test_source_accepts_footnote_with_link(self):
+        bare = "Gartner는 40% 이상이 취소될 것으로 전망합니다.\n"
+        self.assertEqual(ids(run({"a.md": bare}, only=["CNT-SOURCE"])), ["CNT-SOURCE"])
+        linked = bare.rstrip("\n") + "[^g]\n\n[^g]: Gartner, [보도자료](https://example.com/g).\n"
+        self.assertEqual(run({"a.md": linked}, only=["CNT-SOURCE"]), [])
+        unlinked = bare.rstrip("\n") + "[^g]\n\n[^g]: Gartner 보도자료.\n"
+        self.assertEqual(ids(run({"a.md": unlinked}, only=["CNT-SOURCE"])), ["CNT-SOURCE"])
+
+    def test_not_ga_allowed_in_outlook_section(self):
+        text = "## 0.6 향후 전망. 발표 기능\n\nAI Gateway는 향후 릴리스입니다.\n"
+        self.assertEqual(run({"a.md": text}, profile="vcf-private-ai-apps", only=["CNT-NOT-GA"]), [])
+        text = "## 5.1 소비 방법\n\nAI Gateway는 향후 릴리스입니다.\n"
+        self.assertEqual(ids(run({"a.md": text}, profile="vcf-private-ai-apps", only=["CNT-NOT-GA"])), ["CNT-NOT-GA"])
 
     def test_paren_conflate_only_on_changed_lines(self):
         text = "가중치(파라미터)를 조정합니다.\n"
